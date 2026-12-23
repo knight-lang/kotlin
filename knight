@@ -1,3 +1,10 @@
 #!/bin/sh
 
-java -Xss515m -jar "$(dirname "$0")"/app/build/libs/app-all.jar "$@"
+appdist=$(dirname "$0")/app/build/install/app/bin/app
+
+if [ ! -e "$appdist" ] && ! out=$(./gradlew :app:installDist 2>&1); then
+	printf "%s" >&2 "$out"
+	return 1
+fi
+
+exec "$appdist" "$@"

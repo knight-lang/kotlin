@@ -5,3 +5,5 @@
 build
 
 *.jar
+# Ignore Kotlin plugin data
+.kotlin
